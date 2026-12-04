@@ -211,6 +211,199 @@
     });
   }
 
+  function renderStatsInto(container, stats) {
+    container.replaceChildren();
+    const dict = data.ui[currentLang];
+
+    // 1. KPI Cards
+    const kpiGrid = el("div", "stats-kpis");
+    stats.kpis.forEach((kpi) => {
+      const card = el("div", "kpi-card");
+      card.appendChild(el("div", "kpi-value", kpi.value));
+      card.appendChild(el("div", "kpi-label", t(kpi.label)));
+      card.appendChild(el("div", "kpi-sub", t(kpi.sub)));
+      kpiGrid.appendChild(card);
+    });
+    container.appendChild(kpiGrid);
+
+    // 2. Attendance Bar Chart (SVG)
+    const chartPanel = el("div", "chart-panel");
+    const head = el("div", "chart-head");
+    head.appendChild(el("div", "chart-title", dict.modalChartAttendance));
+
+    const legend = el("div", "chart-legend");
+    const l1 = document.createElement("span");
+    const d1 = el("span", "legend-dot");
+    d1.style.background = "#1e375a";
+    l1.append(d1, currentLang === "it" ? "Ospiti" : "Guests");
+    const l2 = document.createElement("span");
+    const d2 = el("span", "legend-dot");
+    d2.style.background = "#78a6cc";
+    l2.append(d2, currentLang === "it" ? "Staff / Altri" : "Staff / Others");
+    const l3 = document.createElement("span");
+    const d3 = el("span", "legend-dot");
+    d3.style.background = "#b88428";
+    l3.append(d3, currentLang === "it" ? "Media (45,7)" : "Avg (45.7)");
+    legend.append(l1, l2, l3);
+    head.appendChild(legend);
+    chartPanel.appendChild(head);
+
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const W = 680;
+    const H = 200;
+    const padL = 30;
+    const padR = 10;
+    const padT = 14;
+    const padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxVal = 75;
+
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("class", "chart-svg");
+
+    // Y gridlines
+    [0, 25, 50, 75].forEach((val) => {
+      const y = padT + plotH - (val / maxVal) * plotH;
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", padL);
+      line.setAttribute("x2", W - padR);
+      line.setAttribute("y1", y);
+      line.setAttribute("y2", y);
+      line.setAttribute("stroke", "#dce3ec");
+      line.setAttribute("stroke-width", "1");
+      svg.appendChild(line);
+
+      const txt = document.createElementNS(ns, "text");
+      txt.setAttribute("x", padL - 6);
+      txt.setAttribute("y", y + 3);
+      txt.setAttribute("text-anchor", "end");
+      txt.setAttribute("font-size", "10");
+      txt.setAttribute("fill", "#64748b");
+      txt.textContent = String(val);
+      svg.appendChild(txt);
+    });
+
+    // Average line
+    const avgY = padT + plotH - (stats.avgAttendance / maxVal) * plotH;
+    const avgLine = document.createElementNS(ns, "line");
+    avgLine.setAttribute("x1", padL);
+    avgLine.setAttribute("x2", W - padR);
+    avgLine.setAttribute("y1", avgY);
+    avgLine.setAttribute("y2", avgY);
+    avgLine.setAttribute("stroke", "#b88428");
+    avgLine.setAttribute("stroke-width", "1.5");
+    avgLine.setAttribute("stroke-dasharray", "5 4");
+    svg.appendChild(avgLine);
+
+    const tooltip = el("div", "chart-tooltip", dict.modalChartAttendanceHint);
+    const step = plotW / stats.events.length;
+    const barW = Math.max(12, step - 8);
+
+    stats.events.forEach((ev, idx) => {
+      const x = padL + idx * step + (step - barW) / 2;
+      const totalH = (ev.actual / maxVal) * plotH;
+      const guestsClamped = Math.min(ev.guests, ev.actual);
+      const guestH = (guestsClamped / maxVal) * plotH;
+      const topY = padT + plotH - totalH;
+      const guestY = padT + plotH - guestH;
+
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "chart-bar-group");
+
+      const rectTotal = document.createElementNS(ns, "rect");
+      rectTotal.setAttribute("x", x);
+      rectTotal.setAttribute("y", topY);
+      rectTotal.setAttribute("width", barW);
+      rectTotal.setAttribute("height", totalH);
+      rectTotal.setAttribute("rx", "3");
+      rectTotal.setAttribute("fill", "#78a6cc");
+      g.appendChild(rectTotal);
+
+      const rectGuests = document.createElementNS(ns, "rect");
+      rectGuests.setAttribute("x", x);
+      rectGuests.setAttribute("y", guestY);
+      rectGuests.setAttribute("width", barW);
+      rectGuests.setAttribute("height", guestH);
+      rectGuests.setAttribute("rx", "2");
+      rectGuests.setAttribute("fill", "#1e375a");
+      g.appendChild(rectGuests);
+
+      if (idx % 2 === 0 || idx === stats.events.length - 1) {
+        const lbl = document.createElementNS(ns, "text");
+        lbl.setAttribute("x", x + barW / 2);
+        lbl.setAttribute("y", H - 7);
+        lbl.setAttribute("text-anchor", "middle");
+        lbl.setAttribute("font-size", "9.5");
+        lbl.setAttribute("fill", "#526075");
+        lbl.textContent = ev.label;
+        svg.appendChild(lbl);
+      }
+
+      const showTip = () => {
+        const msg =
+          currentLang === "it"
+            ? `${ev.date} · ${ev.type} (${ev.place}) · ${ev.dish} — ${ev.actual} presenti (${ev.guests} ospiti, ${ev.staff} staff)`
+            : `${ev.date} · ${ev.place} · ${ev.dish} — ${ev.actual} total (${ev.guests} guests, ${ev.staff} staff)`;
+        tooltip.textContent = msg;
+      };
+      g.addEventListener("mouseenter", showTip);
+      g.addEventListener("click", showTip);
+      svg.appendChild(g);
+    });
+
+    chartPanel.appendChild(svg);
+    chartPanel.appendChild(tooltip);
+    container.appendChild(chartPanel);
+
+    // 3. Network composition & Venues split
+    const split = el("div", "stats-split");
+
+    const netPanel = el("div", "chart-panel");
+    netPanel.appendChild(el("div", "chart-title", dict.modalChartNetwork));
+    const netList = el("div", "hbar-list");
+    const maxComp = Math.max(...stats.composition.map((c) => c.total));
+    stats.composition.forEach((item) => {
+      const row = el("div", "hbar-row");
+      const meta = el("div", "hbar-meta");
+      meta.appendChild(el("span", "", t(item.label)));
+      const avgTxt = currentLang === "it" ? `media ${item.avg}` : `avg ${item.avg}`;
+      const valNode = el("strong", "", `${item.total} (${avgTxt})`);
+      meta.appendChild(valNode);
+      const track = el("div", "hbar-track");
+      const fill = el("div", "hbar-fill");
+      fill.style.width = `${Math.round((item.total / maxComp) * 100)}%`;
+      fill.style.background = item.color;
+      track.appendChild(fill);
+      row.append(meta, track);
+      netList.appendChild(row);
+    });
+    netPanel.appendChild(netList);
+
+    const venPanel = el("div", "chart-panel");
+    venPanel.appendChild(el("div", "chart-title", dict.modalChartVenues));
+    const venList = el("div", "hbar-list");
+    const maxVen = Math.max(...stats.venues.map((v) => v.count));
+    stats.venues.forEach((v) => {
+      const row = el("div", "hbar-row");
+      const meta = el("div", "hbar-meta");
+      meta.appendChild(el("span", "", t(v.label)));
+      meta.appendChild(el("strong", "", String(v.count)));
+      const track = el("div", "hbar-track");
+      const fill = el("div", "hbar-fill");
+      fill.style.width = `${Math.round((v.count / maxVen) * 100)}%`;
+      fill.style.background = "#3d75a6";
+      track.appendChild(fill);
+      row.append(meta, track);
+      venList.appendChild(row);
+    });
+    venPanel.appendChild(venList);
+
+    split.append(netPanel, venPanel);
+    container.appendChild(split);
+  }
+
   const modal = document.getElementById("projectModal");
 
   function openModal(project) {
@@ -244,6 +437,16 @@
       linksSection.hidden = false;
     } else {
       linksSection.hidden = true;
+    }
+
+    const statsSection = document.getElementById("modalStatsSection");
+    const statsContainer = document.getElementById("modalStatsContainer");
+    if (project.stats) {
+      renderStatsInto(statsContainer, project.stats);
+      statsSection.hidden = false;
+    } else {
+      statsContainer.replaceChildren();
+      statsSection.hidden = true;
     }
 
     const gallerySection = document.getElementById("modalGallerySection");

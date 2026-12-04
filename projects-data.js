@@ -39,6 +39,11 @@ window.PORTFOLIO_DATA = {
       modalActivities: "Attività Chiave e Risultati",
       modalSkills: "Competenze e Strumenti",
       modalLinks: "Link al Progetto",
+      modalStats: "Impatto in Cifre (Giu 2025 – Nov 2026)",
+      modalChartAttendance: "Partecipazione per incontro (effettivi vs ospiti)",
+      modalChartAttendanceHint: "Passa o tocca una barra per vedere data, luogo, piatto e dettagli",
+      modalChartNetwork: "Composizione media e totale della rete",
+      modalChartVenues: "Incontri per luogo di quartiere",
       modalGallery: "Galleria Foto"
     },
     en: {
@@ -80,6 +85,11 @@ window.PORTFOLIO_DATA = {
       modalActivities: "Key Activities & Outcomes",
       modalSkills: "Skills & Stack",
       modalLinks: "Project Links",
+      modalStats: "Impact & Data (Jun 2025 – Nov 2026)",
+      modalChartAttendance: "Attendance per gathering (total vs guests)",
+      modalChartAttendanceHint: "Hover or tap a bar for date, venue, dish, and breakdown",
+      modalChartNetwork: "Community network composition",
+      modalChartVenues: "Gatherings by neighborhood venue",
       modalGallery: "Photo Gallery"
     }
   },
@@ -217,7 +227,67 @@ window.PORTFOLIO_DATA = {
         it: ["Community Building", "Volontariato", "Coesione Sociale"],
         en: ["Community Building", "Volunteering", "Social Cohesion"]
       },
-      highlightTag: null,
+      highlightTag: { it: "19 incontri · 869 presenze", en: "19 events · 869 meals" },
+      stats: {
+        kpis: [
+          {
+            value: "19",
+            label: { it: "Incontri tracciati", en: "Tracked gatherings" },
+            sub: { it: "Giu 2025 – Nov 2026", en: "Jun 2025 – Nov 2026" }
+          },
+          {
+            value: "869",
+            label: { it: "Presenze complessive", en: "Total participants" },
+            sub: { it: "Media 45,7 · Picco 70", en: "Avg 45.7 · Peak 70" }
+          },
+          {
+            value: "5",
+            label: { it: "Spazi di quartiere", en: "Neighborhood venues" },
+            sub: { it: "Oratorio, Tigli, Asylum, Auser…", en: "Oratorio, Tigli, Asylum, Auser…" }
+          },
+          {
+            value: "+€441,50",
+            label: { it: "Saldo comunitario", en: "Community balance" },
+            sub: { it: "€1.597,50 entrate · €1.156 uscite", en: "€1,597.50 in · €1,156 out" }
+          }
+        ],
+        avgAttendance: 45.7,
+        events: [
+          { date: "2025-06-29", label: "06/25", type: "Pranzo", place: "Tigli", dish: "Calamarata pesto e pomodorini", expected: 35, actual: 45, guests: 20, staff: 25, balance: -90 },
+          { date: "2025-08-03", label: "08/25", type: "Cena", place: "Tigli", dish: "Orecchiette con i friarielli", expected: 32, actual: 30, guests: 20, staff: 10, balance: -20 },
+          { date: "2025-08-29", label: "08/25", type: "Cena", place: "Oratorio", dish: "Risotto zucchine e provola", expected: 37, actual: 39, guests: 21, staff: 18, balance: 15 },
+          { date: "2025-09-27", label: "09/25", type: "Cena", place: "Oratorio", dish: "Pasta pomodoro e melanzane", expected: 24, actual: 35, guests: 12, staff: 23, balance: -115 },
+          { date: "2025-11-02", label: "11/25", type: "Pranzo", place: "Oratorio", dish: "Lasagne alla zucca e ai funghi", expected: 38, actual: 39, guests: 27, staff: 12, balance: 10 },
+          { date: "2025-11-30", label: "11/25", type: "Pranzo", place: "Oratorio", dish: "Polenta", expected: 20, actual: 21, guests: 8, staff: 13, balance: 5 },
+          { date: "2025-12-21", label: "12/25", type: "Pranzo", place: "Oratorio", dish: "Casoncelli e gnocchi burro e salvia", expected: 50, actual: 70, guests: 58, staff: 12, balance: 20 },
+          { date: "2025-12-26", label: "12/25", type: "Merenda", place: "Auser", dish: "Merende varie", expected: 10, actual: 25, guests: 10, staff: 15, balance: 80 },
+          { date: "2026-01-31", label: "01/26", type: "Pranzo", place: "Asylum", dish: "Pasta e fagioli", expected: 53, actual: 53, guests: 37, staff: 16, balance: 211.5 },
+          { date: "2026-02-22", label: "02/26", type: "Pranzo", place: "Asylum", dish: "Pizzoccheri", expected: 56, actual: 64, guests: 44, staff: 20, balance: 190 },
+          { date: "2026-03-22", label: "03/26", type: "Pranzo", place: "Asylum", dish: "Cucina turca e tunisina", expected: 58, actual: 63, guests: 41, staff: 22, balance: -20 },
+          { date: "2026-04-25", label: "04/26", type: "Cena", place: "Oratorio", dish: "Pastasciutta antifascista", expected: 63, actual: 70, guests: 55, staff: 15, balance: 40 },
+          { date: "2026-05-25", label: "05/26", type: "Pranzo", place: "Tigli", dish: "Misto", expected: 25, actual: 25, guests: 12, staff: 12, balance: 0 },
+          { date: "2026-06-29", label: "06/26", type: "Cena", place: "Tigli", dish: "Buffet", expected: 67, actual: 70, guests: 50, staff: 20, balance: 40 },
+          { date: "2026-07-31", label: "07/26", type: "Cena", place: "Tigli", dish: "Buffet", expected: 47, actual: 50, guests: 29, staff: 9, balance: -50 },
+          { date: "2026-08-29", label: "08/26", type: "Cena", place: "Parcheggio Casa Legàmi", dish: "Buffet", expected: 40, actual: 30, guests: 15, staff: 15, balance: 20 },
+          { date: "2026-09-29", label: "09/26", type: "Pranzo", place: "—", dish: "—", expected: 30, actual: 30, guests: 15, staff: 15, balance: 0 },
+          { date: "2026-10-29", label: "10/26", type: "Pranzo", place: "Oratorio", dish: "Zuppa", expected: 50, actual: 50, guests: 27, staff: 23, balance: 40 },
+          { date: "2026-11-28", label: "11/26", type: "Pranzo", place: "Asylum", dish: "Pasta broccoli, pinoli e uvetta", expected: 56, actual: 60, guests: 39, staff: 19, balance: 65 }
+        ],
+        composition: [
+          { label: { it: "Volontari Gruppo Legàmi", en: "Legàmi Group volunteers" }, total: 323, avg: 17, color: "#1e375a" },
+          { label: { it: "Abitanti del quartiere", en: "Neighborhood residents" }, total: 315, avg: 17, color: "#3d75a6" },
+          { label: { it: "Ospiti da fuori quartiere", en: "External guests" }, total: 134, avg: 7, color: "#689ac4" },
+          { label: { it: "Percorsi di inclusione", en: "Inclusion outreach" }, total: 61, avg: 3, color: "#b88428" },
+          { label: { it: "Realtà partner", en: "Partner organizations" }, total: 13, avg: 1, color: "#64748b" }
+        ],
+        venues: [
+          { label: "Oratorio", count: 7 },
+          { label: "Tigli", count: 5 },
+          { label: "Asylum", count: 4 },
+          { label: "Auser", count: 1 },
+          { label: { it: "Parcheggio Casa Legàmi", en: "Casa Legàmi Courtyard" }, count: 1 }
+        ]
+      },
       details: {
         it: {
           context:
