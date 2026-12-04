@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lorenzo Carbone — Portfolio</title>
+  <meta name="description" content="Portfolio progetti ed esperienze di Lorenzo Carbone: progettazione sociale, civic tech e volontariato internazionale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#" class="brand" aria-label="Lorenzo Carbone Home">
+        <span class="brand-monogram">LC</span>
+        <span>Lorenzo Carbone</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#projects" data-i18n="navProjects">Progetti</a></li>
+        <li><a href="#background" data-i18n="navBackground">Percorso</a></li>
+        <li><a href="#contact" data-i18n="navContact">Contatti</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="it">IT</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="eyebrow"></span>
+          <h1 data-i18n="heroTitle">Lorenzo Carbone</h1>
+          <p class="hero-lead" data-i18n="heroLead"></p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" data-i18n="ctaProjects"></a>
+            <a href="#contact" class="btn btn-outline" data-i18n="ctaContact"></a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2 class="hero-card-title" data-i18n="quickCardTitle"></h2>
+          <ul class="meta-list">
+            <li>
+              <span class="meta-label" data-i18n="metaBaseLabel"></span>
+              <span class="meta-value" data-i18n="metaBaseValue"></span>
+            </li>
+            <li>
+              <span class="meta-label" data-i18n="metaEduLabel"></span>
+              <span class="meta-value" data-i18n="metaEduValue"></span>
+            </li>
+            <li>
+              <span class="meta-label" data-i18n="metaLangLabel"></span>
+              <span class="meta-value" data-i18n="metaLangValue"></span>
+            </li>
+            <li>
+              <span class="meta-label" data-i18n="metaFocusLabel"></span>
+              <span class="meta-value" data-i18n="metaFocusValue"></span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="projectsTitle"></h2>
+            <p class="section-subtitle" data-i18n="projectsSubtitle"></p>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Project filters">
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll"></button>
+            <button type="button" class="filter-btn" data-filter="community" data-i18n="filterCommunity"></button>
+            <button type="button" class="filter-btn" data-filter="digital" data-i18n="filterDigital"></button>
+            <button type="button" class="filter-btn" data-filter="international" data-i18n="filterInternational"></button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="background" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="backgroundTitle"></h2>
+            <p class="section-subtitle" data-i18n="backgroundSubtitle"></p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-panel">
+            <h3 data-i18n="eduTitle"></h3>
+            <div id="educationList"></div>
+          </div>
+
+          <div class="info-panel">
+            <h3 data-i18n="otherExpTitle"></h3>
+            <div id="otherExpList"></div>
+            <h3 data-i18n="skillsTitle" style="margin-top: 1.5rem;"></h3>
+            <div id="skillsList" class="skills-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 data-i18n="footerTitle"></h2>
+        <p data-i18n="footerSubtitle"></p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:lorenzocarbone.234@gmail.com">lorenzocarbone.234@gmail.com</a>
+        <a href="https://www.linkedin.com/in/lorenzo-carbone-9479b7203/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="tel:+393396657019">+39 339 665 7019</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="projectModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <span class="category-badge" id="modalBadge"></span>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-meta" id="modalMeta"></div>
+
+      <div class="modal-section">
+        <h4 data-i18n="modalContext"></h4>
+        <p id="modalContextText"></p>
+      </div>
+      <div class="modal-section">
+        <h4 data-i18n="modalRole"></h4>
+        <p id="modalRoleText"></p>
+      </div>
+      <div class="modal-section">
+        <h4 data-i18n="modalResult"></h4>
+        <p id="modalResultText"></p>
+      </div>
+
+      <div class="draft-note" id="modalDraftNote"></div>
+    </div>
+  </div>
+
+  <script src="projects-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
