@@ -165,10 +165,22 @@
       });
       body.appendChild(tagsWrap);
 
+      const actionsRow = el("div", "card-actions-row");
       const actionBtn = el("button", "card-action", `${data.ui[currentLang].readMore} →`);
       actionBtn.type = "button";
       actionBtn.addEventListener("click", () => openModal(project));
-      body.appendChild(actionBtn);
+      actionsRow.appendChild(actionBtn);
+
+      if (Array.isArray(project.links) && project.links.length > 0) {
+        const primaryLink = project.links.find((l) => l.primary) || project.links[0];
+        const ext = el("a", "card-external-link", `${t(primaryLink.label)} ↗`);
+        ext.href = primaryLink.url;
+        ext.target = "_blank";
+        ext.rel = "noopener noreferrer";
+        actionsRow.appendChild(ext);
+      }
+
+      body.appendChild(actionsRow);
 
       card.appendChild(body);
       grid.appendChild(card);
@@ -218,6 +230,23 @@
       listEl.appendChild(el("li", "", item));
     });
 
+    const linksSection = document.getElementById("modalLinksSection");
+    const linksContainer = document.getElementById("modalLinksContainer");
+    linksContainer.replaceChildren();
+    if (Array.isArray(project.links) && project.links.length > 0) {
+      project.links.forEach((lnk) => {
+        const a = el("a", lnk.primary ? "btn btn-primary" : "btn btn-outline", `${t(lnk.label)} ↗`);
+        a.href = lnk.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        linksContainer.appendChild(a);
+      });
+      linksSection.hidden = false;
+    } else {
+      linksSection.hidden = true;
+    }
+
+    const gallerySection = document.getElementById("modalGallerySection");
     const galleryContainer = document.getElementById("modalGalleryContainer");
     galleryContainer.replaceChildren();
 
@@ -225,19 +254,25 @@
       const grid = el("div", "modal-gallery");
       project.gallery.forEach((photo) => {
         const fig = el("figure", "gallery-item");
+        const link = document.createElement("a");
+        link.href = photo.src;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
         const img = document.createElement("img");
         img.src = photo.src;
         img.alt = t(photo.caption) || t(project.title);
         img.loading = "lazy";
-        fig.appendChild(img);
+        link.appendChild(img);
+        fig.appendChild(link);
         if (photo.caption) {
           fig.appendChild(el("figcaption", "", t(photo.caption)));
         }
         grid.appendChild(fig);
       });
       galleryContainer.appendChild(grid);
+      gallerySection.hidden = false;
     } else {
-      galleryContainer.appendChild(el("div", "gallery-empty", data.ui[currentLang].galleryEmptyNote));
+      gallerySection.hidden = true;
     }
 
     modal.hidden = false;

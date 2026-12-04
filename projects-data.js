@@ -38,9 +38,8 @@ window.PORTFOLIO_DATA = {
       modalContext: "Contesto e Obiettivo",
       modalActivities: "Attività Chiave e Risultati",
       modalSkills: "Competenze e Strumenti",
-      modalGallery: "Galleria Foto",
-      galleryEmptyNote:
-        "Spazio predisposto per le foto del progetto (aggiungi le immagini in assets/projects/ per visualizzarle qui)."
+      modalLinks: "Link al Progetto",
+      modalGallery: "Galleria Foto"
     },
     en: {
       navProjects: "Projects",
@@ -80,9 +79,8 @@ window.PORTFOLIO_DATA = {
       modalContext: "Context & Goal",
       modalActivities: "Key Activities & Outcomes",
       modalSkills: "Skills & Stack",
-      modalGallery: "Photo Gallery",
-      galleryEmptyNote:
-        "Photo gallery ready for project images (add image files under assets/projects/ to display them here)."
+      modalLinks: "Project Links",
+      modalGallery: "Photo Gallery"
     }
   },
 
@@ -92,6 +90,18 @@ window.PORTFOLIO_DATA = {
       category: "digital",
       coverTheme: "map",
       coverImage: null,
+      links: [
+        {
+          label: { it: "Visita la Web App", en: "Open Live Web App" },
+          url: "https://lorenzocarbone.github.io/portaleaccoglienzacomo/",
+          primary: true
+        },
+        {
+          label: { it: "Repository GitHub", en: "GitHub Repository" },
+          url: "https://github.com/LorenzoCarbone/portaleaccoglienzacomo",
+          primary: false
+        }
+      ],
       gallery: [],
       period: { it: "2026 – in corso", en: "2026 – ongoing" },
       location: { it: "Como", en: "Como, Italy" },
@@ -112,7 +122,7 @@ window.PORTFOLIO_DATA = {
         it: ["HTML/CSS/JS", "Supabase", "Privacy-by-Design", "Civic Tech"],
         en: ["HTML/CSS/JS", "Supabase", "Privacy-by-Design", "Civic Tech"]
       },
-      highlightTag: { it: "Web App", en: "Web App" },
+      highlightTag: { it: "Web App Live", en: "Live Web App" },
       details: {
         it: {
           context:
@@ -142,8 +152,52 @@ window.PORTFOLIO_DATA = {
       id: "pranzi-di-vicinato",
       category: "community",
       coverTheme: "community",
-      coverImage: null,
-      gallery: [],
+      coverImage: "assets/projects/pranzi-di-vicinato/cover.jpg",
+      links: [],
+      gallery: [
+        {
+          src: "assets/projects/pranzi-di-vicinato/cover.jpg",
+          caption: {
+            it: "Tavolate conviviali nel quartiere di Camerlata",
+            en: "Community tables in the Camerlata neighborhood"
+          }
+        },
+        {
+          src: "assets/projects/pranzi-di-vicinato/distribuzione-pranzo.jpg",
+          caption: {
+            it: "Accoglienza e servizio durante il pranzo comunitario",
+            en: "Welcoming guests and serving during the community lunch"
+          }
+        },
+        {
+          src: "assets/projects/pranzi-di-vicinato/preparazione-pasta.jpg",
+          caption: {
+            it: "Preparazione condivisa in cucina tra volontari di tutte le età",
+            en: "Shared kitchen preparation across generations and cultures"
+          }
+        },
+        {
+          src: "assets/projects/pranzi-di-vicinato/tavolata-quartiere.jpg",
+          caption: {
+            it: "Famiglie, anziani e giovani riuniti attorno alla stessa tavola",
+            en: "Families, elders, and youth sharing lunch together"
+          }
+        },
+        {
+          src: "assets/projects/pranzi-di-vicinato/allestimento-sala.jpg",
+          caption: {
+            it: "Allestimento della sala prima dell'arrivo degli ospiti",
+            en: "Dining hall setup before guests arrive"
+          }
+        },
+        {
+          src: "assets/projects/pranzi-di-vicinato/incontro-serale.jpg",
+          caption: {
+            it: "Momento di incontro comunitario in via Colonna",
+            en: "Evening neighborhood gathering in Via Colonna"
+          }
+        }
+      ],
       period: { it: "Iniziativa ricorrente", en: "Recurring initiative" },
       location: { it: "Quartiere Camerlata, Como", en: "Camerlata District, Como" },
       org: { it: "Gruppo Legàmi · Via M. Colonna 7", en: "Legàmi Group · Via M. Colonna 7" },
@@ -192,6 +246,7 @@ window.PORTFOLIO_DATA = {
       category: "community",
       coverTheme: "architecture",
       coverImage: null,
+      links: [],
       gallery: [],
       period: { it: "2026 (apertura dicembre 2026)", en: "2026 (opening Dec 2026)" },
       location: { it: "Como · Via M. Colonna 14", en: "Como · Via M. Colonna 14" },
@@ -242,8 +297,59 @@ window.PORTFOLIO_DATA = {
       id: "esc-georgia",
       category: "international",
       coverTheme: "mountains",
-      coverImage: null,
-      gallery: [],
+      coverImage: "assets/projects/esc-georgia/cover.jpg",
+      links: [],
+      gallery: [
+        {
+          src: "assets/projects/esc-georgia/cover.jpg",
+          caption: {
+            it: "Cerchio musicale e attività serale con i giovani presso lo spazio Kona",
+            en: "Outdoor music circle with local youth at the Kona community hub"
+          }
+        },
+        {
+          src: "assets/projects/esc-georgia/workshop-ragazzi.jpg",
+          caption: {
+            it: "Laboratorio educativo non formale con i ragazzi della scuola locale",
+            en: "Non-formal education workshop with local students"
+          }
+        },
+        {
+          src: "assets/projects/esc-georgia/giardino-comunitario.jpg",
+          caption: {
+            it: "Cura degli spazi verdi insieme al team internazionale di volontari",
+            en: "Caring for the community garden with the international volunteer team"
+          }
+        },
+        {
+          src: "assets/projects/esc-georgia/pulizia-spazi.jpg",
+          caption: {
+            it: "Attività di cittadinanza attiva e cura ambientale con bambini e ragazzi",
+            en: "Active citizenship and environmental clean-up with local children"
+          }
+        },
+        {
+          src: "assets/projects/esc-georgia/logistica-campo.jpg",
+          caption: {
+            it: "Supporto logistico e preparazione delle attività all'aperto",
+            en: "Logistics and preparation of outdoor community activities"
+          }
+        },
+        {
+          src: "assets/projects/esc-georgia/poster-onu.jpg",
+          caption: {
+            it: "Poster realizzato dagli studenti sugli 80 anni delle Nazioni Unite",
+            en: "Student poster on the 80th anniversary of the United Nations"
+          }
+        },
+        {
+          src: "assets/projects/esc-georgia/poster-eu-georgia.jpg",
+          caption: {
+            it: "Elaborati su Georgia, Unione Europea e partecipazione civica",
+            en: "Youth artwork on Georgia, European Union, and civic participation"
+          }
+        }
+      ],
       period: { it: "Settembre 2026", en: "September 2026" },
       location: { it: "Kvemo Chala (Kaspi), Georgia", en: "Kvemo Chala (Kaspi), Georgia" },
       org: { it: "ESC · Kona & Lernlabor (Berlino)", en: "ESC · Kona & Lernlabor (Berlin)" },

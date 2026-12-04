@@ -473,6 +473,14 @@ a:hover {
   color: #7d5612;
 }
 
+.card-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
 .card-action {
   display: inline-flex;
   align-items: center;
@@ -489,6 +497,30 @@ a:hover {
 
 .card-action:hover {
   color: var(--accent);
+}
+
+.card-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+}
+
+.card-external-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 /* Academic & Background Grid */
