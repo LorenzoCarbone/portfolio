@@ -212,8 +212,8 @@ window.PORTFOLIO_DATA = {
       location: { it: "Quartiere Camerlata, Como", en: "Camerlata District, Como" },
       org: { it: "Gruppo Legàmi · Via M. Colonna 7", en: "Legàmi Group · Via M. Colonna 7" },
       role: {
-        it: "Promotore dell'iniziativa e co-coordinatore (Gruppo Legàmi)",
-        en: "Initiator & Co-coordinator (Legàmi Group)"
+        it: "Avvio e coordinamento dell'iniziativa (Gruppo Legàmi)",
+        en: "Project Launch & Coordination (Legàmi Group)"
       },
       title: {
         it: "Pranzi di Vicinato",
@@ -291,10 +291,10 @@ window.PORTFOLIO_DATA = {
       details: {
         it: {
           context:
-            "Avviati su mia spinta insieme a un primo nucleo di volontari del Gruppo Legàmi attorno agli spazi di Via Michelangelo Colonna 7, i pranzi sono cresciuti mettendo in rete cinque luoghi del quartiere attorno a un obiettivo concreto: usare la condivisione del pasto per creare legami stabili tra residenti, famiglie e persone più fragili.",
+            "Nati a Camerlata attorno agli spazi di Via Michelangelo Colonna 7, i pranzi hanno preso forma a partire dalla costruzione di un primo gruppo di volontari e dalla messa in rete di cinque spazi del quartiere, con un obiettivo semplice: usare la condivisione del pasto per creare legami stabili tra residenti, famiglie e persone più fragili.",
           activities: [
-            "Avvio del progetto e costruzione del gruppo: aggregazione della squadra iniziale di volontari, definizione del formato e coordinamento condiviso delle prime edizioni fino alla messa a regime mensile.",
-            "Attivazione di spazi e risorse: raccordo con le realtà del quartiere per la disponibilità di sale e cucine e gestione del fondo comunitario fino alla piena autosufficienza economica.",
+            "Avvio e impostazione dell'iniziativa: definizione del formato iniziale, coinvolgimento del primo gruppo di volontari e coordinamento delle edizioni fino alla cadenza mensile.",
+            "Reperimento di spazi e risorse: raccordo con le realtà del quartiere per la disponibilità di sale e cucine e gestione del fondo comunitario fino alla piena autosufficienza economica.",
             "Coordinamento logistico e operativo: pianificazione dei menù stagionali, gestione delle scorte e preparazione di pasti per grandi gruppi (media di 46 partecipanti, fino a 70).",
             "Lavoro di rete e inclusione: coinvolgimento di associazioni e comunità del territorio, comunicazione di prossimità, raccolta feedback e inserimento di nuovi volontari."
           ],
@@ -302,10 +302,10 @@ window.PORTFOLIO_DATA = {
         },
         en: {
           context:
-            "Launched on my initiative with a founding group of Legàmi Group volunteers around Via Michelangelo Colonna 7, the lunches grew to connect five neighborhood venues around a practical goal: using shared meals to build lasting ties among residents, families, and vulnerable neighbors.",
+            "Born in Camerlata around Via Michelangelo Colonna 7, the lunches took shape by bringing together a founding group of volunteers and connecting five neighborhood venues around a simple goal: using shared meals to build lasting ties among residents, families, and vulnerable neighbors.",
           activities: [
-            "Project launch & team building: brought together the initial volunteer team, shaped the format, and co-coordinated early editions into a steady monthly rhythm.",
-            "Spaces & resource mobilization: partnered with local organizations to secure kitchens and dining halls while managing a self-sustaining community budget.",
+            "Project launch & setup: shaped the initial format, brought together the founding volunteer team, and coordinated early editions into a steady monthly rhythm.",
+            "Spaces & resource mobilization: coordinated with local organizations to secure kitchens and dining halls while managing a self-sustaining community budget.",
             "Logistical & operational coordination: seasonal menu planning, inventory management, and large-group meal preparation (averaging 46 participants, peaking at 70).",
             "Community networking & inclusion: engaged local associations and diverse resident groups, led grassroots outreach, and onboarded new volunteers."
           ],
