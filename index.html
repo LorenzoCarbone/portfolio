@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lorenzo Carbone — Portfolio</title>
-  <meta name="description" content="Portfolio progetti ed esperienze di Lorenzo Carbone: progettazione sociale, civic tech e volontariato internazionale." />
+  <meta name="description" content="Portfolio progetti ed esperienze di Lorenzo Carbone: progettazione sociale, rigenerazione urbana, civic tech e volontariato internazionale." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -132,25 +132,40 @@
 
   <div id="projectModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-      <span class="category-badge" id="modalBadge"></span>
-      <h2 id="modalTitle"></h2>
-      <div class="modal-meta" id="modalMeta"></div>
-
-      <div class="modal-section">
-        <h4 data-i18n="modalContext"></h4>
-        <p id="modalContextText"></p>
-      </div>
-      <div class="modal-section">
-        <h4 data-i18n="modalRole"></h4>
-        <p id="modalRoleText"></p>
-      </div>
-      <div class="modal-section">
-        <h4 data-i18n="modalResult"></h4>
-        <p id="modalResultText"></p>
+      <div class="modal-cover" id="modalCover">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
       </div>
 
-      <div class="draft-note" id="modalDraftNote"></div>
+      <div class="modal-content">
+        <span class="category-badge" id="modalBadge"></span>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modalRoleLabel"></h4>
+          <p id="modalRoleText"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modalContext"></h4>
+          <p id="modalContextText"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modalActivities"></h4>
+          <ul id="modalActivitiesList" class="modal-list"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modalSkills"></h4>
+          <p id="modalSkillsText"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modalGallery"></h4>
+          <div id="modalGalleryContainer"></div>
+        </div>
+      </div>
     </div>
   </div>
 

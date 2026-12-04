@@ -7,7 +7,7 @@ window.PORTFOLIO_DATA = {
       eyebrow: "Diritti Umani · Progettazione Sociale · Civic Tech",
       heroTitle: "Lorenzo Carbone",
       heroLead:
-        "Laureato in Scienze Politiche e magistrando in Storia Contemporanea (focus ONU e Diritti Umani). Progetto iniziative di comunità, spazi di studio, strumenti civici digitali ed esperienze di solidarietà internazionale.",
+        "Laureato in Scienze Politiche e magistrando in Storia Contemporanea (focus ONU e Diritti Umani). Progetto iniziative di comunità, spazi di rigenerazione giovanile, strumenti civic tech ed esperienze di solidarietà internazionale.",
       ctaProjects: "Esplora i progetti",
       ctaContact: "Contattami",
       quickCardTitle: "Profilo in sintesi",
@@ -21,23 +21,26 @@ window.PORTFOLIO_DATA = {
       metaFocusValue: "Diritti Umani, Grant Writing, Community Building, Civic Tech",
       projectsTitle: "Progetti ed Esperienze Selezionate",
       projectsSubtitle:
-        "Approfondimento pratico sui progetti di comunità, innovazione civica e volontariato internazionale.",
+        "Approfondimento operativo sui progetti di innovazione sociale, rigenerazione di quartiere, civic tech e volontariato internazionale.",
       filterAll: "Tutti",
-      filterCommunity: "Comunità & Grant",
-      filterDigital: "Civic Tech & Digital",
+      filterCommunity: "Comunità & Rigenerazione",
+      filterDigital: "Civic Tech",
       filterInternational: "Internazionale",
-      readMore: "Scheda progetto",
+      readMore: "Apri scheda completa",
       backgroundTitle: "Formazione, Altre Esperienze & Competenze",
       backgroundSubtitle: "Il quadro accademico e associativo collegato al Curriculum Vitae.",
       eduTitle: "Istruzione e Ricerca",
       otherExpTitle: "Altre Esperienze Civiche",
       skillsTitle: "Competenze Chiave",
       footerTitle: "Restiamo in contatto",
-      footerSubtitle: "Disponibile per collaborazioni, progetti sociali, ricerca e opportunità internazionali.",
+      footerSubtitle: "Disponibile per collaborazioni in progettazione sociale, ricerca sui diritti umani e progetti internazionali.",
+      modalRoleLabel: "Ruolo",
       modalContext: "Contesto e Obiettivo",
-      modalRole: "Ruolo e Attività",
-      modalResult: "Impatto e Risultati",
-      modalLinks: "Link e Risorse"
+      modalActivities: "Attività Chiave e Risultati",
+      modalSkills: "Competenze e Strumenti",
+      modalGallery: "Galleria Foto",
+      galleryEmptyNote:
+        "Spazio predisposto per le foto del progetto (aggiungi le immagini in assets/projects/ per visualizzarle qui)."
     },
     en: {
       navProjects: "Projects",
@@ -46,7 +49,7 @@ window.PORTFOLIO_DATA = {
       eyebrow: "Human Rights · Social Project Design · Civic Tech",
       heroTitle: "Lorenzo Carbone",
       heroLead:
-        "Political Science graduate and Master's candidate in Contemporary History (UN & Human Rights focus). I design community initiatives, study spaces, civic digital tools, and international solidarity projects.",
+        "Political Science graduate and Master's candidate in Contemporary History (UN & Human Rights focus). I design community initiatives, youth regeneration spaces, civic tech tools, and international solidarity projects.",
       ctaProjects: "Explore projects",
       ctaContact: "Get in touch",
       quickCardTitle: "At a glance",
@@ -60,232 +63,227 @@ window.PORTFOLIO_DATA = {
       metaFocusValue: "Human Rights, Grant Writing, Community Building, Civic Tech",
       projectsTitle: "Selected Projects & Field Experiences",
       projectsSubtitle:
-        "In-depth case studies covering community building, civic technology, and international volunteering.",
+        "In-depth case studies spanning civic tech, neighborhood regeneration, community building, and international volunteering.",
       filterAll: "All",
-      filterCommunity: "Community & Grants",
-      filterDigital: "Civic Tech & Digital",
+      filterCommunity: "Community & Regeneration",
+      filterDigital: "Civic Tech",
       filterInternational: "International",
-      readMore: "View details",
+      readMore: "Open case study",
       backgroundTitle: "Education, Additional Roles & Skills",
       backgroundSubtitle: "Academic and civic background linked to my Curriculum Vitae.",
       eduTitle: "Education & Research",
       otherExpTitle: "Additional Civic Roles",
       skillsTitle: "Core Competencies",
       footerTitle: "Get in touch",
-      footerSubtitle: "Open to collaborations in social project design, research, and international initiatives.",
+      footerSubtitle: "Open to collaborations in social project design, human rights research, and international initiatives.",
+      modalRoleLabel: "Role",
       modalContext: "Context & Goal",
-      modalRole: "Role & Activities",
-      modalResult: "Impact & Outcomes",
-      modalLinks: "Links & Resources"
+      modalActivities: "Key Activities & Outcomes",
+      modalSkills: "Skills & Stack",
+      modalGallery: "Photo Gallery",
+      galleryEmptyNote:
+        "Photo gallery ready for project images (add image files under assets/projects/ to display them here)."
     }
   },
 
   projects: [
     {
-      id: "pranzi-di-vicinato",
-      category: "community",
-      period: { it: "2019 – Presente", en: "2019 – Present" },
-      org: { it: "Gruppo Legàmi · Como", en: "Legàmi Group · Como" },
+      id: "vicinidistrada",
+      category: "digital",
+      coverTheme: "map",
+      coverImage: null,
+      gallery: [],
+      period: { it: "2026 – in corso", en: "2026 – ongoing" },
+      location: { it: "Como", en: "Como, Italy" },
+      org: { it: "Civic Tech · Inclusione Sociale", en: "Civic Tech · Social Inclusion" },
+      role: {
+        it: "Progettista e sviluppatore (Front-end & Architettura)",
+        en: "Designer & Developer (Front-end & Architecture)"
+      },
       title: {
-        it: "Pranzi di Vicinato (Pranzi di Comunità)",
-        en: "Neighborhood Lunches (Community Lunches)"
+        it: "ViciniDiStrada (Web App)",
+        en: "ViciniDiStrada (Web App)"
       },
       summary: {
-        it: "Iniziativa territoriale di convivialità e inclusione sociale volta a contrastare l'isolamento e creare legami di prossimità nel quartiere.",
-        en: "Grassroots conviviality and social inclusion initiative designed to counter isolation and foster neighborhood ties."
+        it: "Web app mobile-first per mappare i servizi di prima necessità e di supporto sociale sul territorio di Como, pensata per essere accessibile, multilingua e priva di barriere d'accesso.",
+        en: "Mobile-first web app mapping essential aid and social support services across Como, built to be accessible, multilingual, and completely barrier-free."
       },
       tags: {
-        it: ["Community Building", "Inclusione Sociale", "Coordinamento"],
-        en: ["Community Building", "Social Inclusion", "Coordination"]
+        it: ["HTML/CSS/JS", "Supabase", "Privacy-by-Design", "Civic Tech"],
+        en: ["HTML/CSS/JS", "Supabase", "Privacy-by-Design", "Civic Tech"]
+      },
+      highlightTag: { it: "Web App", en: "Web App" },
+      details: {
+        it: {
+          context:
+            "Rispondere alla frammentazione delle informazioni sui servizi di prossimità (mense, dormitori, sportelli di ascolto e supporto municipale/associativo) offrendo a operatori e cittadini in difficoltà uno strumento unico, aggiornato e immediato da consultare da smartphone.",
+          activities: [
+            "Sviluppo di un'interfaccia leggera e responsive con ricerca avanzata, mappe interattive e schede servizio aggiornabili in tempo reale.",
+            "Impostazione di un'architettura basata su Supabase per mantenere bassi costi operativi e una gestione centralizzata dei contenuti da parte di referenti designati.",
+            "Approccio privacy-by-design: navigazione multilingua completamente libera, senza obbligo di registrazione né raccolta di dati personali.",
+            "Definizione della roadmap evolutiva verso un'app nativa con supporto alle notifiche push."
+          ],
+          skills: "HTML, CSS, JavaScript, Supabase, UX/UI accessibile, Digital Social Innovation."
+        },
+        en: {
+          context:
+            "Addressing fragmented information around local proximity services (soup kitchens, shelters, listening desks, and municipal/NGO support) by giving social workers and vulnerable citizens a single, up-to-date, smartphone-ready tool.",
+          activities: [
+            "Built a lightweight, responsive interface featuring advanced search, interactive maps, and real-time updatable service cards.",
+            "Designed a Supabase-backed architecture to keep operating costs low while enabling centralized content updates by designated coordinators.",
+            "Privacy-by-design approach: open multilingual browsing with zero registration barriers and no personal data collection.",
+            "Defined the product roadmap toward a native mobile app with push notification support."
+          ],
+          skills: "HTML, CSS, JavaScript, Supabase, Accessible UX/UI, Digital Social Innovation."
+        }
+      }
+    },
+    {
+      id: "pranzi-di-vicinato",
+      category: "community",
+      coverTheme: "community",
+      coverImage: null,
+      gallery: [],
+      period: { it: "Iniziativa ricorrente", en: "Recurring initiative" },
+      location: { it: "Quartiere Camerlata, Como", en: "Camerlata District, Como" },
+      org: { it: "Gruppo Legàmi · Via M. Colonna 7", en: "Legàmi Group · Via M. Colonna 7" },
+      role: {
+        it: "Volontario e co-organizzatore (Gruppo Legàmi)",
+        en: "Volunteer & Co-organizer (Legàmi Group)"
+      },
+      title: {
+        it: "Pranzi di Vicinato",
+        en: "Neighborhood Lunches"
+      },
+      summary: {
+        it: "Appuntamenti conviviali periodici nel quartiere di Camerlata nati per contrastare l'isolamento, favorire l'incontro interculturale e costruire una rete di mutuo aiuto di quartiere.",
+        en: "Periodic convivial gatherings in the Camerlata neighborhood created to counter social isolation, foster intercultural dialogue, and build a local mutual-aid network."
+      },
+      tags: {
+        it: ["Community Building", "Volontariato", "Coesione Sociale"],
+        en: ["Community Building", "Volunteering", "Social Cohesion"]
       },
       highlightTag: null,
       details: {
         it: {
           context:
-            "Iniziativa promossa con Gruppo Legàmi a Como per offrire momenti regolari di incontro e condivisione attorno alla tavola, valorizzando la cucina come strumento di accoglienza.",
-          role:
-            "Coordinamento organizzativo e logistico dell'iniziativa, gestione dei volontari e cura dell'accoglienza.",
-          result:
-            "Continuità dal 2019 come punto di riferimento per la socialità di quartiere e il supporto alle persone più fragili.",
-          draftNote:
-            "Da completare con te: frequenza degli incontri, numero indicativo di partecipanti, partner coinvolti ed eventuali foto."
+            "Promossi dal Gruppo Legàmi negli spazi di Via Michelangelo Colonna 7, i pranzi utilizzano la condivisione del pasto come primo passo per creare legami stabili tra residenti, famiglie, volontari e realtà sociali del quartiere.",
+          activities: [
+            "Coordinamento logistico e operativo degli incontri: pianificazione dei menù stagionali, gestione delle scorte, preparazione di pasti per grandi gruppi e organizzazione degli spazi.",
+            "Lavoro di rete e coinvolgimento di realtà del territorio (associazioni locali e diverse comunità residenti nel quartiere) per ampliare la partecipazione.",
+            "Gestione della comunicazione locale (locandine e diffusione sul territorio), raccolta di feedback post-evento e inserimento di nuovi volontari."
+          ],
+          skills: "Organizzazione eventi comunitari, gestione logistica, lavoro di rete, facilitazione sociale, comunicazione di prossimità."
         },
         en: {
           context:
-            "Initiative promoted with Legàmi Group in Como to offer regular shared meals, using cooking as a tool for hospitality and cross-generational connection.",
-          role:
-            "Organizational and logistical coordination of the initiative, volunteer scheduling, and community hospitality.",
-          result:
-            "Running continuously since 2019 as a local reference point for social inclusion and neighborhood solidarity.",
-          draftNote:
-            "To be enriched together: event frequency, approximate participant numbers, local partners, and photos."
+            "Promoted by Legàmi Group at Via Michelangelo Colonna 7, these lunches use shared meals as a welcoming entry point to forge lasting ties among residents, families, volunteers, and local social organizations.",
+          activities: [
+            "Logistical and operational coordination: seasonal menu planning, inventory management, large-group meal preparation, and venue setup.",
+            "Network building with neighborhood associations and diverse resident communities to broaden participation and inclusion.",
+            "Local outreach (flyers and grassroots promotion), post-event feedback collection, and onboarding of new volunteers."
+          ],
+          skills: "Community event management, logistics, stakeholder networking, social facilitation, local outreach."
         }
       }
     },
     {
       id: "aula-studio-camerlata",
       category: "community",
-      period: { it: "Bando Youth Bank", en: "Youth Bank Grant" },
-      org: {
-        it: "Gruppo Legàmi · Fondazione Comasca",
-        en: "Legàmi Group · Fondazione Comasca"
+      coverTheme: "architecture",
+      coverImage: null,
+      gallery: [],
+      period: { it: "2026 (apertura dicembre 2026)", en: "2026 (opening Dec 2026)" },
+      location: { it: "Como · Via M. Colonna 14", en: "Como · Via M. Colonna 14" },
+      org: { it: "Oratorio di Camerlata · Fondazione Comasca", en: "Camerlata Youth Center · Fondazione Comasca" },
+      role: {
+        it: "Co-ideatore, youth planner e coordinatore di progetto",
+        en: "Co-founder, Youth Planner & Project Coordinator"
       },
       title: {
         it: "Aula Studio di Camerlata",
         en: "Camerlata Study Room"
       },
       summary: {
-        it: "Progetto di spazio studio accessibile per studenti e giovani del territorio, finanziato tramite bando Youth Bank da €7.000.",
-        en: "Accessible local study space project for students and youth, funded through a €7,000 Youth Bank grant."
+        it: "Progetto di cittadinanza attiva per trasformare gli spazi dell'Oratorio di Camerlata in un'aula studio gratuita, inclusiva e autogestita dedicata ai giovani della periferia sud di Como.",
+        en: "Active citizenship initiative transforming spaces at the Camerlata Youth Center into a free, inclusive, self-managed study hub for young people in southern Como."
       },
       tags: {
-        it: ["Grant Writing", "Progettazione Sociale", "Spazi Giovani"],
-        en: ["Grant Writing", "Social Project Design", "Youth Spaces"]
+        it: ["Grant Writing", "Rigenerazione Urbana", "Blender 3D", "Youth Bank"],
+        en: ["Grant Writing", "Urban Regeneration", "Blender 3D", "Youth Bank"]
       },
       highlightTag: { it: "Bando €7.000 vinto", en: "€7,000 Grant Awarded" },
       details: {
         it: {
           context:
-            "Rispondere alla carenza di spazi studio gratuiti, attrezzati e aggregativi nel quartiere di Camerlata (Como).",
-          role:
-            "Ideazione della proposta, redazione completa del progetto (grant writing), budget e gestione delle attività finanziate.",
-          result:
-            "Vittoria del bando Youth Bank – Fondazione Comasca con un finanziamento di €7.000 per l'attivazione dello spazio.",
-          draftNote:
-            "Da completare con te: anno del bando, sede esatta, orari/posti attivati, partner ed eventuali link o rassegna stampa."
+            "Colmare la carenza di spazi aggregativi e di studio accessibili fuori dal centro cittadino, realizzando un polo di riferimento per giovani tra i 15 e i 29 anni dotato di tre sale, oltre 30 postazioni studio e un'area relax/ristoro.",
+          activities: [
+            "Grant writing e fundraising: redazione della proposta vincitrice del bando Youth Bank (Fondazione Comasca, marzo 2026) con un finanziamento di 7.000€, affiancata da campagne di crowdfunding locale (tra cui l'evento comunitario Notte d'Autunno).",
+            "Progettazione partecipata: organizzazione e conduzione di un'assemblea aperta di quartiere (maggio 2026) per raccogliere proposte dai residenti e co-progettare le funzionalità dello spazio.",
+            "Progettazione tecnica e allestimento: modellazione 3D degli interni in Blender, definizione del budget, selezione e allestimento degli arredi.",
+            "Governance territoriale: avvio di un modello di autogestione condivisa in rete con scout, gruppi giovanili e associazioni locali, aprendo lo spazio anche a laboratori e iniziative sociali."
+          ],
+          skills: "Project Management, Grant Writing, Budgeting, Progettazione Partecipata, Blender (3D), Community Organizing."
         },
         en: {
           context:
-            "Addressing the shortage of free, well-equipped community study spaces for students in the Camerlata district (Como).",
-          role:
-            "Project ideation, end-to-end grant writing, budgeting, and operational management of the funded activities.",
-          result:
-            "Awarded a €7,000 grant under Youth Bank – Fondazione Comasca to launch and equip the study room.",
-          draftNote:
-            "To be enriched together: grant year, exact venue, capacity/opening hours, and any press links or photos."
-        }
-      }
-    },
-    {
-      id: "app-vicinidistrada",
-      category: "digital",
-      period: { it: "Civic Tech", en: "Civic Tech" },
-      org: { it: "Vicinidistrada", en: "Vicinidistrada" },
-      title: {
-        it: "App Vicinidistrada – Mappa dei Servizi",
-        en: "Vicinidistrada App – Services Map"
-      },
-      summary: {
-        it: "Applicazione dedicata alla mappatura accessibile dei servizi di supporto e prossimità sul territorio per orientare cittadini e operatori.",
-        en: "Application mapping local support and proximity services to help citizens and social workers navigate available aid."
-      },
-      tags: {
-        it: ["Mappa Servizi", "Civic Tech", "Coding", "Accessibilità"],
-        en: ["Service Mapping", "Civic Tech", "Coding", "Accessibility"]
-      },
-      highlightTag: { it: "Progetto Digitale", en: "Digital Project" },
-      details: {
-        it: {
-          context:
-            "Rendere immediatamente individuabili su mappa i servizi sociali, di ascolto, accoglienza e prima necessità presenti sul territorio.",
-          role:
-            "Sviluppo/progettazione dell'applicazione e strutturazione della mappa dei servizi.",
-          result:
-            "Strumento pratico di orientamento rapido per volontari, reti territoriali e persone in cerca di supporto.",
-          draftNote:
-            "Da completare con te: tecnologie usate, link alla repository GitHub o alla demo live, e le categorie di servizi mappate."
-        },
-        en: {
-          context:
-            "Making local social, listening, shelter, and essential support services easy to locate on an interactive map.",
-          role:
-            "Application design/development and structuring of the territorial services dataset.",
-          result:
-            "Practical orientation tool for volunteers, community networks, and people seeking support.",
-          draftNote:
-            "To be enriched together: tech stack, GitHub repo or live URL, and service categories covered."
-        }
-      }
-    },
-    {
-      id: "calendario-oratorio",
-      category: "digital",
-      period: { it: "Comunità & Digitale", en: "Community & Digital" },
-      org: { it: "Oratorio", en: "Youth Center / Oratorio" },
-      title: {
-        it: "Calendario per l'Oratorio",
-        en: "Youth Center (Oratorio) Calendar"
-      },
-      summary: {
-        it: "Strumento digitale condiviso per organizzare attività, turni, eventi e prenotazioni degli spazi dell'oratorio in modo semplice per educatori e famiglie.",
-        en: "Shared digital scheduling tool to coordinate youth center activities, volunteer shifts, events, and room bookings."
-      },
-      tags: {
-        it: ["Organizzazione", "Strumenti Digitali", "Comunità"],
-        en: ["Scheduling", "Digital Tools", "Community"]
-      },
-      highlightTag: null,
-      details: {
-        it: {
-          context:
-            "Semplificare il coordinamento tra animatori, volontari, famiglie e gruppi che utilizzano gli spazi e gli appuntamenti dell'oratorio.",
-          role:
-            "Progettazione e realizzazione del sistema di calendario condiviso su misura per le esigenze organizzative della realtà locale.",
-          result:
-            "Maggiore chiarezza nella programmazione settimanale e riduzione delle sovrapposizioni nella gestione delle attività.",
-          draftNote:
-            "Da completare con te: se è una web app, un'integrazione Google Calendar/Apps Script o altro stack, link e dettagli."
-        },
-        en: {
-          context:
-            "Streamlining coordination among youth leaders, volunteers, families, and groups sharing spaces and schedules.",
-          role:
-            "Design and implementation of a tailored shared calendar system built around local operational needs.",
-          result:
-            "Clearer weekly planning and fewer scheduling conflicts across activities.",
-          draftNote:
-            "To be enriched together: tech approach (web app, Google Calendar/Apps Script, etc.), repo link, and screenshots."
+            "Bridging the shortage of accessible study and youth gathering spaces outside Como's city center by creating a hub for 15–29-year-olds with three rooms, 30+ study desks, and a dedicated lounge/refreshment area.",
+          activities: [
+            "Grant writing & fundraising: authored the winning Youth Bank proposal (Fondazione Comasca, March 2026) securing €7,000, complemented by local crowdfunding campaigns including the community event Notte d'Autunno.",
+            "Participatory design: organized and facilitated an open neighborhood assembly (May 2026) to gather resident proposals and co-design the space.",
+            "Technical design & setup: 3D interior modeling in Blender, budgeting, furniture sourcing, and spatial layout.",
+            "Local governance: launched a shared self-management model with scouts, youth groups, and local associations, opening the hub to workshops and social initiatives."
+          ],
+          skills: "Project Management, Grant Writing, Budgeting, Participatory Design, Blender (3D), Community Organizing."
         }
       }
     },
     {
       id: "esc-georgia",
       category: "international",
-      period: { it: "Corpi Europei di Solidarietà", en: "European Solidarity Corps" },
-      org: { it: "ESC · Georgia", en: "ESC · Georgia" },
+      coverTheme: "mountains",
+      coverImage: null,
+      gallery: [],
+      period: { it: "Settembre 2026", en: "September 2026" },
+      location: { it: "Kvemo Chala (Kaspi), Georgia", en: "Kvemo Chala (Kaspi), Georgia" },
+      org: { it: "ESC · Kona & Lernlabor (Berlino)", en: "ESC · Kona & Lernlabor (Berlin)" },
+      role: {
+        it: "Volontario internazionale (European Solidarity Corps)",
+        en: "International Volunteer (European Solidarity Corps)"
+      },
       title: {
-        it: "Volontariato ESC in Georgia",
-        en: "European Solidarity Corps in Georgia"
+        it: "Volontariato ESC in Georgia (Kvemo Chala)",
+        en: "ESC Volunteering in Georgia (Kvemo Chala)"
       },
       summary: {
-        it: "Esperienza di volontariato internazionale sul campo in Georgia nell'ambito dei Corpi Europei di Solidarietà, in un contesto multiculturale.",
-        en: "International field volunteering experience in Georgia within the European Solidarity Corps framework in a multicultural environment."
+        it: "Esperienza di volontariato dei Corpi Europei di Solidarietà in un contesto rurale georgiano, dedicata ad attività aggregative per giovani, supporto a eventi locali e scambio interculturale.",
+        en: "European Solidarity Corps volunteering experience in rural Georgia focused on youth engagement, local festival support, and intercultural exchange."
       },
       tags: {
-        it: ["ESC / Erasmus+", "Cooperazione", "Contesto Multiculturale"],
-        en: ["ESC / Erasmus+", "Cooperation", "Multicultural Setting"]
+        it: ["European Solidarity Corps", "Educazione Non Formale", "Intercultura"],
+        en: ["European Solidarity Corps", "Non-Formal Education", "Intercultural"]
       },
-      highlightTag: { it: "Esperienza all'estero", en: "International Fieldwork" },
+      highlightTag: { it: "Esperienza all'estero", en: "Fieldwork Abroad" },
       details: {
         it: {
           context:
-            "Partecipazione al programma European Solidarity Corps (ESC) in Georgia per promuovere solidarietà, scambio interculturale e cittadinanza attiva.",
-          role:
-            "Volontario internazionale inserito in team multinazionali a supporto delle attività dell'organizzazione ospitante e della comunità locale.",
-          result:
-            "Consolidamento delle competenze interculturali, adattabilità sul campo e lavoro in lingua inglese in contesti internazionali.",
-          draftNote:
-            "Da completare con te: città e anno/durata, nome dell'organizzazione ospitante e attività specifiche svolte sul posto."
+            "Progetto promosso nell'ambito del programma European Solidarity Corps (ESC) in collaborazione con l'organizzazione ospitante Kona e l'ente d'invio Lernlabor (Berlino), finalizzato a rafforzare la partecipazione giovanile e la vitalità comunitaria nel villaggio di Kvemo Chala.",
+          activities: [
+            "Supporto operativo e organizzativo alla realizzazione di un festival locale e di iniziative di community building.",
+            "Progettazione e conduzione di laboratori creativi e attività educative non formali rivolte a bambini e ragazzi del posto (fascia 8–18 anni).",
+            "Gestione quotidiana condivisa degli spazi comunitari e dell'area cucina all'interno di un team internazionale, utilizzando la convivialità e la musica come strumenti di inclusione e dialogo interculturale."
+          ],
+          skills: "Lavoro in team multiculturali, educazione non formale, facilitazione giovanile, adattabilità interculturale, organizzazione eventi (lingua di lavoro: inglese)."
         },
         en: {
           context:
-            "Participation in the European Solidarity Corps (ESC) program in Georgia to foster solidarity, intercultural dialogue, and active citizenship.",
-          role:
-            "International volunteer working in multinational teams to support the host organization and local community initiatives.",
-          result:
-            "Strengthened intercultural competence, field adaptability, and English-language teamwork in an international setting.",
-          draftNote:
-            "To be enriched together: city, dates/duration, host organization name, and specific daily activities."
+            "Project under the European Solidarity Corps (ESC) program in partnership with host organization Kona and sending organization Lernlabor (Berlin), aimed at strengthening youth participation and community vitality in the village of Kvemo Chala.",
+          activities: [
+            "Operational and organizational support for a local community festival and grassroots community-building activities.",
+            "Designed and facilitated creative workshops and non-formal education sessions for local children and youth (ages 8–18).",
+            "Shared daily management of community spaces and the kitchen within an international team, using shared meals and music to foster inclusion and intercultural dialogue."
+          ],
+          skills: "Multicultural teamwork, non-formal education, youth facilitation, intercultural adaptability, event support (working language: English)."
         }
       }
     }
@@ -345,9 +343,10 @@ window.PORTFOLIO_DATA = {
       "Grant Writing",
       "Community Building",
       "Diritti Umani & Sistema ONU",
+      "Civic Tech (HTML/CSS/JS, Supabase)",
+      "Blender (3D)",
+      "Educazione Non Formale",
       "LaTeX",
-      "Google Workspace",
-      "Coding & Civic Tech",
       "Inglese C1 (IELTS 8.0)",
       "Spagnolo B1"
     ],
@@ -356,9 +355,10 @@ window.PORTFOLIO_DATA = {
       "Grant Writing",
       "Community Building",
       "Human Rights & UN System",
+      "Civic Tech (HTML/CSS/JS, Supabase)",
+      "Blender (3D)",
+      "Non-Formal Education",
       "LaTeX",
-      "Google Workspace",
-      "Coding & Civic Tech",
       "English C1 (IELTS 8.0)",
       "Spanish B1"
     ]
