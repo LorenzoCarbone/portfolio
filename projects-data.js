@@ -212,16 +212,16 @@ window.PORTFOLIO_DATA = {
       location: { it: "Quartiere Camerlata, Como", en: "Camerlata District, Como" },
       org: { it: "Gruppo Legàmi · Via M. Colonna 7", en: "Legàmi Group · Via M. Colonna 7" },
       role: {
-        it: "Volontario e co-organizzatore (Gruppo Legàmi)",
-        en: "Volunteer & Co-organizer (Legàmi Group)"
+        it: "Promotore dell'iniziativa e co-coordinatore (Gruppo Legàmi)",
+        en: "Initiator & Co-coordinator (Legàmi Group)"
       },
       title: {
         it: "Pranzi di Vicinato",
         en: "Neighborhood Lunches"
       },
       summary: {
-        it: "Appuntamenti conviviali periodici nel quartiere di Camerlata nati per contrastare l'isolamento, favorire l'incontro interculturale e costruire una rete di mutuo aiuto di quartiere.",
-        en: "Periodic convivial gatherings in the Camerlata neighborhood created to counter social isolation, foster intercultural dialogue, and build a local mutual-aid network."
+        it: "Iniziativa conviviale avviata nel quartiere di Camerlata costruendo da zero la rete tra volontari, spazi locali e risorse per contrastare l'isolamento e favorire l'incontro interculturale.",
+        en: "Grassroots lunch initiative launched in the Camerlata neighborhood by bringing together volunteers, local spaces, and resources from scratch to counter isolation and foster intercultural ties."
       },
       tags: {
         it: ["Community Building", "Volontariato", "Coesione Sociale"],
@@ -291,23 +291,25 @@ window.PORTFOLIO_DATA = {
       details: {
         it: {
           context:
-            "Promossi dal Gruppo Legàmi negli spazi di Via Michelangelo Colonna 7, i pranzi utilizzano la condivisione del pasto come primo passo per creare legami stabili tra residenti, famiglie, volontari e realtà sociali del quartiere.",
+            "Avviati su mia spinta insieme a un primo nucleo di volontari del Gruppo Legàmi attorno agli spazi di Via Michelangelo Colonna 7, i pranzi sono cresciuti mettendo in rete cinque luoghi del quartiere attorno a un obiettivo concreto: usare la condivisione del pasto per creare legami stabili tra residenti, famiglie e persone più fragili.",
           activities: [
-            "Coordinamento logistico e operativo degli incontri: pianificazione dei menù stagionali, gestione delle scorte, preparazione di pasti per grandi gruppi e organizzazione degli spazi.",
-            "Lavoro di rete e coinvolgimento di realtà del territorio (associazioni locali e diverse comunità residenti nel quartiere) per ampliare la partecipazione.",
-            "Gestione della comunicazione locale (locandine e diffusione sul territorio), raccolta di feedback post-evento e inserimento di nuovi volontari."
+            "Avvio del progetto e costruzione del gruppo: aggregazione della squadra iniziale di volontari, definizione del formato e coordinamento condiviso delle prime edizioni fino alla messa a regime mensile.",
+            "Attivazione di spazi e risorse: raccordo con le realtà del quartiere per la disponibilità di sale e cucine e gestione del fondo comunitario fino alla piena autosufficienza economica.",
+            "Coordinamento logistico e operativo: pianificazione dei menù stagionali, gestione delle scorte e preparazione di pasti per grandi gruppi (media di 46 partecipanti, fino a 70).",
+            "Lavoro di rete e inclusione: coinvolgimento di associazioni e comunità del territorio, comunicazione di prossimità, raccolta feedback e inserimento di nuovi volontari."
           ],
-          skills: "Organizzazione eventi comunitari, gestione logistica, lavoro di rete, facilitazione sociale, comunicazione di prossimità."
+          skills: "Avvio iniziative comunitarie, organizzazione eventi, gestione logistica e budget, lavoro di rete, facilitazione sociale."
         },
         en: {
           context:
-            "Promoted by Legàmi Group at Via Michelangelo Colonna 7, these lunches use shared meals as a welcoming entry point to forge lasting ties among residents, families, volunteers, and local social organizations.",
+            "Launched on my initiative with a founding group of Legàmi Group volunteers around Via Michelangelo Colonna 7, the lunches grew to connect five neighborhood venues around a practical goal: using shared meals to build lasting ties among residents, families, and vulnerable neighbors.",
           activities: [
-            "Logistical and operational coordination: seasonal menu planning, inventory management, large-group meal preparation, and venue setup.",
-            "Network building with neighborhood associations and diverse resident communities to broaden participation and inclusion.",
-            "Local outreach (flyers and grassroots promotion), post-event feedback collection, and onboarding of new volunteers."
+            "Project launch & team building: brought together the initial volunteer team, shaped the format, and co-coordinated early editions into a steady monthly rhythm.",
+            "Spaces & resource mobilization: partnered with local organizations to secure kitchens and dining halls while managing a self-sustaining community budget.",
+            "Logistical & operational coordination: seasonal menu planning, inventory management, and large-group meal preparation (averaging 46 participants, peaking at 70).",
+            "Community networking & inclusion: engaged local associations and diverse resident groups, led grassroots outreach, and onboarded new volunteers."
           ],
-          skills: "Community event management, logistics, stakeholder networking, social facilitation, local outreach."
+          skills: "Grassroots project initiation, community event management, logistics & budgeting, stakeholder networking, social facilitation."
         }
       }
     },
